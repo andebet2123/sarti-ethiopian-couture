@@ -68,6 +68,10 @@ const en = {
   "about.heritage.title": "Ethiopian couture heritage",
   "about.heritage.body": "The habesha kemis is one of the world's great dress traditions. Its tibeb borders — crosses, diamonds and blooms — tell where a weaver learned and who she was weaving for. We study these patterns, credit the regions they come from and carry them into new silhouettes.",
   "about.quote": "A dress should feel like being remembered.",
+  "about.gallery.eyebrow": "Worn by the designer",
+  "about.gallery.title": "Sarti, in her own pieces",
+  "about.gallery.lead": "Habesha kemis made in the atelier, photographed at home in Addis Ababa.",
+  "about.gallery.open": "Open photo",
 
   "collections.eyebrow": "Collections",
   "collections.title": "Designs from the atelier",
@@ -306,6 +310,10 @@ const am: Record<TKey, string> = {
   "about.heritage.title": "የኢትዮጵያ የአለባበስ ቅርስ",
   "about.heritage.body": "የሀበሻ ቀሚስ ከዓለም ታላላቅ የአለባበስ ባህሎች አንዱ ነው። የጥበብ ጌጦቹ — መስቀሎች፣ አልማዞችና አበቦች — ሸማኔዋ የት እንደተማረችና ለማን እንደሸመነች ይናገራሉ። እነዚህን ንድፎች እናጠናለን፣ የመጡበትን አካባቢ እናከብራለን፣ ወደ አዳዲስ ቅርጾችም እናሸጋግራቸዋለን።",
   "about.quote": "ቀሚስ እንደመታወስ ሊሰማ ይገባል።",
+  "about.gallery.eyebrow": "በዲዛይነሯ የተለበሰ",
+  "about.gallery.title": "ሳርቲ፣ በራሷ የተሠራ ልብስ",
+  "about.gallery.lead": "በስቱዲዮው የተሠሩ የሀበሻ ቀሚሶች — በአዲስ አበባ ቤት ውስጥ የተቀረጹ ፎቶዎች።",
+  "about.gallery.open": "ፎቶ ክፈት",
 
   "collections.eyebrow": "ስብስቦች",
   "collections.title": "ከስቱዲዮው የተገኙ ዲዛይኖች",

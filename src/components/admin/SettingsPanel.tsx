@@ -47,9 +47,9 @@ function SettingsForm({ initial }: { initial: SiteSettings }) {
     const booking = { ...s.booking, slots: [...new Set(slots)].sort() };
     setSaving(true);
     const rows = [
-      { key: "contact", value: s.contact as unknown as Json },
-      { key: "social", value: s.social as unknown as Json },
-      { key: "booking", value: booking as unknown as Json },
+      { key: "contact", value: s.contact as unknown as NonNullable<Json> },
+      { key: "social", value: s.social as unknown as NonNullable<Json> },
+      { key: "booking", value: booking as unknown as NonNullable<Json> },
     ];
     const { error } = await supabase.from("website_settings").upsert(rows, { onConflict: "key" });
     setSaving(false);

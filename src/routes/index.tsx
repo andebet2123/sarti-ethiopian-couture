@@ -4,7 +4,7 @@ import { Star } from "lucide-react";
 import { designsQuery, servicesQuery, testimonialsQuery } from "@/lib/queries";
 import { formatPrice, useT } from "@/lib/i18n";
 import { pick } from "@/lib/lang";
-import { IMAGES } from "@/lib/images";
+import { DESIGNER_PHOTOS, IMAGES } from "@/lib/images";
 import { DesignCard } from "@/components/site/DesignCard";
 import { RouteError, RouteNotFound } from "@/components/site/RouteStates";
 
@@ -110,7 +110,7 @@ function Home() {
 
       {/* Designer spotlight */}
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:grid-cols-[0.9fr_1.1fr] md:gap-20 md:px-8 md:py-28">
-        <img src={IMAGES.designer} alt="Sarti" loading="lazy" className="aspect-[4/5] w-full object-cover" />
+        <img src={DESIGNER_PHOTOS[0]} alt="Sarti" loading="lazy" className="aspect-[4/5] w-full object-cover" />
         <div>
           <p className="eyebrow">{t("home.designer.eyebrow")}</p>
           <h2 className="display-lg mt-4">{t("home.designer.title")}</h2>
