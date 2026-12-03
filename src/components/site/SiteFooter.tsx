@@ -1,4 +1,4 @@
-import { Link, useLocation } from "@tanstack/react-router";
+import { Link, useLoaderData, useLocation } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Download } from "lucide-react";
@@ -14,7 +14,8 @@ import { InstallHelpDialog } from "./InstallHelpDialog";
 export function SiteFooter() {
   const { t, lang } = useT();
   const pathname = useLocation({ select: (l) => l.pathname });
-  const { data: settings } = useQuery(settingsQuery);
+  const initial = useLoaderData({ from: "__root__" });
+  const { data: settings } = useQuery(initial ? { ...settingsQuery, initialData: initial } : settingsQuery);
   const { canPrompt, isStandalone, promptInstall } = useInstall();
   const [help, setHelp] = useState(false);
 

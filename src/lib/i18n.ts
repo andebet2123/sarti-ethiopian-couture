@@ -1,4 +1,5 @@
 import { useRouteContext } from "@tanstack/react-router";
+import { useSyncExternalStore } from "react";
 import type { Lang } from "./lang";
 
 const en = {
@@ -20,6 +21,11 @@ const en = {
   "lang.switchTo": "አማርኛ",
   "lang.label": "Language",
   "lang.switched": "Language set to English",
+  "error.title": "This page didn't load",
+  "error.body": "Something went wrong on our end. You can try refreshing or head back home.",
+  "error.retry": "Try again",
+  "error.home": "Go home",
+  "about.photoAlt": "Sarti in the atelier",
 
   "home.hero.eyebrow": "Addis Ababa · Couture atelier",
   "home.hero.title": "Heritage, hand-stitched for the life you live now.",
@@ -262,6 +268,11 @@ const am: Record<TKey, string> = {
   "lang.switchTo": "English",
   "lang.label": "ቋንቋ",
   "lang.switched": "ቋንቋ ወደ አማርኛ ተቀይሯል",
+  "error.title": "ገጹ አልተከፈተም",
+  "error.body": "በእኛ በኩል ችግር ተፈጥሯል። እንደገና ይሞክሩ ወይም ወደ መነሻ ገጽ ይመለሱ።",
+  "error.retry": "እንደገና ይሞክሩ",
+  "error.home": "ወደ መነሻ",
+  "about.photoAlt": "ሳርቲ በስቱዲዮዋ ውስጥ",
 
   "home.hero.eyebrow": "አዲስ አበባ · የኮቱር ስቱዲዮ",
   "home.hero.title": "ቅርስ፣ ለዛሬው ሕይወትዎ በእጅ የተሰፋ።",
@@ -489,8 +500,23 @@ export function translate(lang: Lang, key: TKey): string {
   return dictionaries[lang][key] ?? en[key];
 }
 
+// Instant client-side language override: set the moment a visitor taps EN / አማ,
+// so every screen re-renders right away while the router refreshes in the background.
+let override: Lang | null = null;
+const listeners = new Set<() => void>();
+export function setActiveLang(lang: Lang) {
+  override = lang;
+  listeners.forEach((l) => l());
+}
+function subscribe(l: () => void) {
+  listeners.add(l);
+  return () => listeners.delete(l);
+}
+
 export function useLang(): Lang {
-  return useRouteContext({ from: "__root__", select: (c) => c.lang });
+  const fromRouter = useRouteContext({ from: "__root__", select: (c) => c.lang });
+  const local = useSyncExternalStore(subscribe, () => override, () => null);
+  return local ?? fromRouter;
 }
 
 export function useT() {

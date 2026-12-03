@@ -49,7 +49,7 @@ function About() {
 
       <section className="mx-auto grid max-w-7xl gap-12 px-6 pb-20 md:grid-cols-[1fr_1fr] md:gap-20 md:px-8 md:pb-28">
         <div className="relative">
-          <img src={IMAGES.designer} alt="Sarti in the atelier" className="aspect-[4/5] w-full object-cover" />
+          <img src={IMAGES.designer} alt={t("about.photoAlt")} className="aspect-[4/5] w-full object-cover" />
           <div className="absolute -right-3 -top-3 hidden h-2/3 w-2/3 border border-gold md:block" aria-hidden style={{ zIndex: -1 }} />
         </div>
         <div className="md:pt-10">

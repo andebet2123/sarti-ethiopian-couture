@@ -1,8 +1,9 @@
 import { useRouter } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { persistLang, type Lang } from "@/lib/lang";
-import { translate, useLang } from "@/lib/i18n";
+import { setActiveLang, translate, useLang } from "@/lib/i18n";
+import { LANG_STORAGE_KEY, langFromCookieString, parseLang } from "@/lib/lang";
 import { cn } from "@/lib/utils";
 
 export function LanguageToggle({ className, tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
@@ -10,12 +11,28 @@ export function LanguageToggle({ className, tone = "dark" }: { className?: strin
   const router = useRouter();
   const [busy, setBusy] = useState(false);
 
+  // If the cookie was cleared but the browser still remembers Amharic, restore it.
+  useEffect(() => {
+    let saved: string | null = null;
+    try { saved = localStorage.getItem(LANG_STORAGE_KEY); } catch { /* ignore */ }
+    if (saved && parseLang(saved) !== langFromCookieString(document.cookie)) {
+      const l = parseLang(saved);
+      persistLang(l);
+      setActiveLang(l);
+      void router.invalidate();
+    }
+  }, [router]);
+
   async function choose(next: Lang) {
     if (next === lang || busy) return;
     setBusy(true);
     persistLang(next);
-    await router.invalidate();
-    setBusy(false);
+    setActiveLang(next);
+    try {
+      await router.invalidate();
+    } finally {
+      setBusy(false);
+    }
     toast(translate(next, "lang.switched"));
   }
 

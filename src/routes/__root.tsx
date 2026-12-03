@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { getLang } from "@/lib/lang.functions";
+import { settingsQuery } from "@/lib/queries";
 import type { Lang } from "@/lib/lang";
 import { useT } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
@@ -46,6 +47,7 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
+  const { t } = useT();
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
@@ -53,9 +55,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-3xl text-foreground">This page didn't load</h1>
+        <h1 className="text-3xl text-foreground">{t("error.title")}</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+          {t("error.body")}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -65,13 +67,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             }}
             className="inline-flex h-10 items-center justify-center bg-primary px-5 text-xs uppercase tracking-[0.12em] text-primary-foreground"
           >
-            Try again
+            {t("error.retry")}
           </button>
           <a
             href="/"
             className="inline-flex h-10 items-center justify-center border border-input bg-background px-5 text-xs uppercase tracking-[0.12em] text-foreground"
           >
-            Go home
+            {t("error.home")}
           </a>
         </div>
       </div>
@@ -81,6 +83,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient; lang: Lang }>()({
   beforeLoad: async () => ({ lang: await getLang() }),
+  // Footer contact details travel with the page so they show on first paint without a flicker.
+  loader: ({ context }) => context.queryClient.ensureQueryData(settingsQuery).catch(() => null),
   head: () => ({
     meta: [
       { charSet: "utf-8" },
